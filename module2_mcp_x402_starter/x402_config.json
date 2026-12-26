@@ -1,0 +1,21 @@
+{
+  "x402Version": 1,
+  "network": "base",
+  "chainId": 8453,
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "assetExtra": {
+    "name": "USD Coin",
+    "version": "2"
+  },
+  "scheme": "exact",
+  "payTo": "0x000000000000000000000000000000000000dEaD",
+  "maxTimeoutSeconds": 120,
+  "facilitatorUrl": "https://x402.org/facilitator",
+  "meteredTools": {
+    "deep_repo_audit": {
+      "maxAmountRequired": "10000",
+      "priceUsdDisplay": "$0.01 USDC",
+      "description": "Metered static security and dependency surface audit"
+    }
+  }
+}

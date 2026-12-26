@@ -1,0 +1,21 @@
+# AgentForge Fail-Closed Rules for Cursor / Windsurf / Copilot
+
+## Core Engineering Contract
+- Read `AGENTS_GUARDRAILS.md` before modifying any file.
+- Keep diffs minimal, scoped, and reversible. Do not reformat unrelated files.
+- Never hardcode API tokens, webhook secrets, private keys, or inline basic-auth URLs.
+- Never write bare `except: pass` blocks, leftover `breakpoint()`/`pdb.set_trace()`, or merge conflict markers.
+- Validate every edited file before finishing:
+  - Python: `python3 -m py_compile <file>`
+  - JSON: `python3 -m json.tool <file> > /dev/null`
+  - JS/ESM: `node --check <file>`
+  - Pre-commit gate: `python3 module1_guardrails/agent_precommit_gate.py --staged`
+
+## Security & Payment Code Standards
+- Webhook signature checks must use constant-time comparison and enforce a timestamp replay window (<= 300s).
+- Payment endpoints (x402, Stripe, Polar) must fail closed on missing or invalid signatures; never default to permissive allow in production.
+- Any generated public artifact must be scanned for credential patterns before publishing.
+
+## Retry Discipline
+- If a test or build fails, inspect the exact traceback before editing.
+- Never loop more than 3 times on the same error without narrowing scope or escalating a concrete diagnosis.

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "gate_name": "agentforge-fail-closed-gate",
+  "max_file_kb": 512,
+  "allowed_prefixes": [],
+  "blocked_filenames": [
+    ".env",
+    ".env.local",
+    ".env.production",
+    "id_rsa",
+    "id_ed25519",
+    "credentials.json"
+  ],
+  "blocked_extensions": [
+    ".pem",
+    ".key",
+    ".p12",
+    ".pfx",
+    ".jks"
+  ],
+  "ignore_dirs": [
+    ".git",
+    "node_modules",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "dist"
+  ],
+  "require_node_check": true,
+  "entropy_threshold": 4.5,
+  "entropy_min_length": 28
+}

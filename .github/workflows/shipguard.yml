@@ -1,0 +1,28 @@
+name: AgentForge ShipGuard Gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  fail-closed-guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run AgentForge self-test
+        run: python3 module1_guardrails/agent_precommit_gate.py --self-test
+
+      - name: Scan repository files
+        run: python3 module1_guardrails/agent_precommit_gate.py --all-files --root .

@@ -1,0 +1,13 @@
+name = "agentforge-polar-license-worker"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+
+# Bind KV namespaces after running `wrangler kv namespace create LICENSES_KV`
+# [[kv_namespaces]]
+# binding = "LICENSES_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+WEBHOOK_TOLERANCE_SECONDS = "300"
+PRODUCT_SKU_PRO = "agentforge_pro_kit_v1"
+PRODUCT_SKU_SHIPGUARD = "shipguard_ci_monthly"
